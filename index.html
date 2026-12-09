@@ -448,6 +448,10 @@ dialog.viewer::backdrop { background: transparent; }
 .row-body > div { overflow: hidden; min-height: 0; }
 .row.open .row-body { grid-template-rows: 1fr; }
 .row-inner { padding: 4px 20px 30px; }
+.case-in { padding-left: 58px; }
+.case-in .case-intro { max-width: 72ch; }
+.case-in .case-block { margin-top: clamp(36px, 4vw, 56px); }
+@media (max-width: 700px) { .case-in { padding-left: 0; } }
 .row-desc { margin: 0 0 24px 58px; color: var(--muted); max-width: 70ch; font-size: 16px; }
 .row .rail { padding-left: 58px; }
 @media (max-width: 700px) {
@@ -466,17 +470,15 @@ dialog.viewer::backdrop { background: transparent; }
 <nav class="fichas" aria-label="Seções">
   <a class="f-logo" href="#inicio" aria-label="Hoax Studio, início"><svg class="logo-hoax" viewBox="60 425 960 270" role="img" aria-label="hoax"><path d="M65.05,684.5l53.13-97.41v-100.22l-53.94-51.92v-2.42l61.58-44.28,2.41,2.01.4,99.42v80.9c14.89-64.4,54.34-90.16,85.74-90.16,33.41,0,55.14,28.58,55.14,75.27v30.99l53.13,97.81v2.41h-116.73v-2.41l53.13-97v-4.43c0-14.09-21.33-34.62-58.37-34.62s-63.19,18.92-72.05,29.79v8.45l53.13,97.81v2.41h-116.73v-2.41Z M323.45,585.88c0-61.18,43.07-105.46,103.04-105.46s101.83,44.68,101.83,105.46-41.86,105.86-101.83,105.86-103.04-45.08-103.04-105.86ZM426.09,623.72c62.39,0,91.37-16.9,91.37-37.84s-28.98-37.43-91.37-37.43-91.77,16.91-91.77,37.43,28.98,37.84,91.77,37.84Z M546.44,634.19c0-46.69,43.07-60.38,86.14-60.38,28.58-.4,58.37,4.03,79.3,9.26v-2.01c0-19.32-27.37-32.61-66.82-32.61-18.11,0-45.08,4.43-68.42,15.7h-2.01l-12.48-63.6c38.64-14.89,57.96-19.72,90.56-19.72,54.74,0,70.03,41.05,70.03,85.33v23.75l50.72,75.27v2.41l-61.98,24.15-2.01-2.01,2.82-78.89c-12.88,37.03-42.67,80.9-96.6,80.9-37.84,0-69.23-22.14-69.23-57.56ZM643.85,623.72c39.85,0,65.61-16.9,68.02-21.73v-10.47c-30.99-7.24-53.94-7.24-78.49-7.24-29.79,0-53.13,4.43-53.13,17.71,0,14.89,23.75,21.73,63.6,21.73Z M778.28,684.1l88.55-83.32,25.36-27.77-113.51-109.48-.4-2.82h96.6l22.14,108.68,20.53-24.96-16.5-80.9v-2.82h113.51l.4,2.82-86.94,83.32-25.76,28.18,113.51,109.08v2.82h-95.8l-22.14-108.68-20.53,24.96,16.1,80.9v2.82h-114.71l-.4-2.82Z"/></svg></a>
   <a class="ficha" href="#inicio" data-id="inicio"><small>01</small><span>Início</span></a>
-  <a class="ficha" href="#deepartment" data-id="deepartment"><small>02</small><span>Case</span></a>
-  <a class="ficha" href="#servicos" data-id="servicos"><small>03</small><span>Serviços</span></a>
-  <a class="ficha" href="#trabalhos" data-id="trabalhos"><small>04</small><span>Trabalhos</span></a>
-  <a class="ficha" href="#contato" data-id="contato"><small>05</small><span>Contato</span></a>
+  <a class="ficha" href="#servicos" data-id="servicos"><small>02</small><span>Serviços</span></a>
+  <a class="ficha" href="#trabalhos" data-id="trabalhos"><small>03</small><span>Trabalhos</span></a>
+  <a class="ficha" href="#contato" data-id="contato"><small>04</small><span>Contato</span></a>
   <a class="btn btn-accent f-cta" href="mailto:hoaxcreativestudio@gmail.com?subject=Or%C3%A7amento%20Hoax%20Studio&amp;body=Oi%2C%20Hoax!%20Queria%20um%20or%C3%A7amento%20para%3A%0A%0A">Pedir orçamento</a>
 </nav>
 <header class="top" id="top">
   <div class="top-inner">
     <a class="brand" href="#inicio" aria-label="Hoax Studio, início"><svg class="logo-hoax" viewBox="60 425 960 270" role="img" aria-label="hoax"><path d="M65.05,684.5l53.13-97.41v-100.22l-53.94-51.92v-2.42l61.58-44.28,2.41,2.01.4,99.42v80.9c14.89-64.4,54.34-90.16,85.74-90.16,33.41,0,55.14,28.58,55.14,75.27v30.99l53.13,97.81v2.41h-116.73v-2.41l53.13-97v-4.43c0-14.09-21.33-34.62-58.37-34.62s-63.19,18.92-72.05,29.79v8.45l53.13,97.81v2.41h-116.73v-2.41Z M323.45,585.88c0-61.18,43.07-105.46,103.04-105.46s101.83,44.68,101.83,105.46-41.86,105.86-101.83,105.86-103.04-45.08-103.04-105.86ZM426.09,623.72c62.39,0,91.37-16.9,91.37-37.84s-28.98-37.43-91.37-37.43-91.77,16.91-91.77,37.43,28.98,37.84,91.77,37.84Z M546.44,634.19c0-46.69,43.07-60.38,86.14-60.38,28.58-.4,58.37,4.03,79.3,9.26v-2.01c0-19.32-27.37-32.61-66.82-32.61-18.11,0-45.08,4.43-68.42,15.7h-2.01l-12.48-63.6c38.64-14.89,57.96-19.72,90.56-19.72,54.74,0,70.03,41.05,70.03,85.33v23.75l50.72,75.27v2.41l-61.98,24.15-2.01-2.01,2.82-78.89c-12.88,37.03-42.67,80.9-96.6,80.9-37.84,0-69.23-22.14-69.23-57.56ZM643.85,623.72c39.85,0,65.61-16.9,68.02-21.73v-10.47c-30.99-7.24-53.94-7.24-78.49-7.24-29.79,0-53.13,4.43-53.13,17.71,0,14.89,23.75,21.73,63.6,21.73Z M778.28,684.1l88.55-83.32,25.36-27.77-113.51-109.48-.4-2.82h96.6l22.14,108.68,20.53-24.96-16.5-80.9v-2.82h113.51l.4,2.82-86.94,83.32-25.76,28.18,113.51,109.08v2.82h-95.8l-22.14-108.68-20.53,24.96,16.1,80.9v2.82h-114.71l-.4-2.82Z"/></svg><small>Studio</small></a>
     <nav aria-label="Seções">
-      <a href="#deepartment" data-id="deepartment">Case</a>
       <a href="#servicos" data-id="servicos">Serviços</a>
       <a href="#trabalhos" data-id="trabalhos">Trabalhos</a>
     </nav>
@@ -495,7 +497,6 @@ dialog.viewer::backdrop { background: transparent; }
 </section>
 
 <main id="main">
-  <section class="case" id="deepartment"></section>
   <section class="wrap services" id="servicos">
     <div class="services-head reveal">
       <p class="eyebrow">O que a gente faz</p>
@@ -582,9 +583,9 @@ const FMT = {
 const THEMES = [
   {
     id: 'eventos', short: 'Eventos', title: 'Eventos & live marketing',
-    desc: 'Cliente fixo: as festas do Barchef, cada uma com linguagem própria. Da primeira arte de lote ao banner de palco.',
+    desc: 'A campanha completa da Deepartment e as festas do Barchef, cliente fixo, cada uma com linguagem própria. Da primeira arte de lote ao banner de palco.',
     projects: [
-      { name: 'Deepartment', feature: true },
+      { name: 'Deepartment', feature: true, client: 'Festa de 12 anos / campanha completa', desc: '' },
       { name: 'Ensaios de Carnaval', client: 'Evento / Barchef', desc: 'Ensaios de Carnaval do Barchef com o Sambarrasta, no Espaço Capibaribe. A campanha abriu só com ilustração: personagens de carnaval em traço de pincel colorido, faixas recortadas e duas paletas, verde e creme. Depois vieram as versões com foto da atração, com o casario do Recife em blocos de cor na base: lantejoula de noite, fitas de dia.',
         items: [
           ['ensaios/fitas', 'Lote promo esgota hoje / fitas', 'feed'],
@@ -907,7 +908,7 @@ function piece({ src, title, fmt, ar, project, poster, cls = '', caption = true,
 
 // Ordem de destaque: temas e projetos mais fortes primeiro
 const DESTAQUE = {
-  eventos: ['Deepartment', 'Ensaios de Carnaval', 'Samba do Barcha', 'Ginga Recife', 'Beerchef', 'Bloquinho do Barcha e Ziriguidum'],
+  eventos: ['Deepartment', 'Ensaios de Carnaval', 'Samba do Barcha', 'Ginga Recife', 'Beerchef'],
   social: ['Sora', 'Akira', 'Helena Rios', 'Lucinha Cascão', 'Xerém Marisqueira'],
   marca: ['Açayba', 'TAM Outfitness', 'Cora', 'Terranutri', 'Nutriz Food', 'Fresh Coolra', 'Hoax', 'Display de mesa iFood'],
   digital: ['KOVA'],
@@ -924,13 +925,7 @@ THEMES.forEach(t => t.projects.sort((a, b) => rank(DESTAQUE[t.id] || [], a.name)
   const reel = piece({ src: DEEP.reel[0], title: DEEP.reel[1], fmt: 'video', project: P, poster: DEEP.reel[3], cls: 'reel' });
   const feed = DEEP.feed.map(([f, title]) => piece({ src: `img/${f}.jpg`, title, fmt: 'feed', project: P })).join('');
   const print = DEEP.print.map(([f, title, cls]) => piece({ src: `img/${f}.jpg`, title, fmt: 'impresso', project: P, cls, ar: 'auto' })).join('');
-  document.getElementById('deepartment').innerHTML = `<div class="wrap">
-    <div class="case-head">
-      <div class="reveal">
-        <p class="eyebrow">Case em destaque / Eventos &amp; live marketing</p>
-        <h2 class="display">Deep<em>artment</em><br>12 anos</h2>
-      </div>
-      <div class="case-intro reveal">
+  window.DEEP_HTML = `<div class="case-intro">
         <p>A Deepartment voltou para comemorar 12 anos de história no Cais do Sertão, com Gui Boratto e D-Nox no line-up. A Hoax cuidou da campanha inteira: anúncio dos artistas, viradas de lote, venda de camarotes, ingresso no Pix sem taxa, motion de contagem regressiva e o dia da festa.</p>
         <p>Fora do feed, tudo saiu do mesmo visual: fotos em preto e branco, amarelo e blocos de pixel no backdrop, no jornal, nos crachás e nas pulseiras.</p>
         <dl class="case-meta">
@@ -939,24 +934,23 @@ THEMES.forEach(t => t.projects.sort((a, b) => rank(DESTAQUE[t.id] || [], a.name)
           <div><dt>Entregas</dt><dd>Campanha, motion e impressos</dd></div>
         </dl>
       </div>
+    <div class="case-block">
+      <div class="case-block-head"><h3>Motion &amp; vídeo</h3><p>Cada virada de lote ganhou movimento. No reels, o bastidor da montagem do backdrop no Cais.</p></div>
+      <div class="reel-row">${reel}<div class="motion-grid">${motions}</div></div>
     </div>
     <div class="case-block">
-      <div class="case-block-head reveal"><h3>Motion &amp; vídeo</h3><p>Cada virada de lote ganhou movimento. No reels, o bastidor da montagem do backdrop no Cais.</p></div>
-      <div class="reel-row reveal">${reel}<div class="motion-grid">${motions}</div></div>
+      <div class="case-block-head"><h3>Campanha no feed</h3><p>Line-up, guia do evento, mapa de camarotes e a contagem até a última virada.</p></div>
+      <div class="feed-grid">${feed}</div>
     </div>
     <div class="case-block">
-      <div class="case-block-head reveal"><h3>Campanha no feed</h3><p>Line-up, guia do evento, mapa de camarotes e a contagem até a última virada.</p></div>
-      <div class="feed-grid reveal">${feed}</div>
+      <div class="case-block-head"><h3>Impressos &amp; evento</h3><p>Arquivos fechados em CMYK, com sangria e marca de corte, prontos para a gráfica.</p></div>
+      <div class="bento">${print}</div>
     </div>
-    <div class="case-block">
-      <div class="case-block-head reveal"><h3>Impressos &amp; evento</h3><p>Arquivos fechados em CMYK, com sangria e marca de corte, prontos para a gráfica.</p></div>
-      <div class="bento reveal">${print}</div>
-    </div>
-    <div class="case-cta reveal">
+    <div class="case-cta">
       <p>Tem um evento vindo aí?</p>
       <a class="btn btn-accent" href="https://wa.me/5581982562220?text=Oi%2C%20vim%20pelo%20site%20da%20Hoax%20e%20gostaria%20de%20um%20or%C3%A7amento" target="_blank" rel="noopener">Chamar no WhatsApp <span class="arr" aria-hidden="true">→</span></a>
     </div>
-  </div>`;
+`;
 })();
 
 // Curadoria: o que aparece de cada projeto, organizado em blocos com nome (carrossel, evento, formato)
@@ -985,7 +979,6 @@ const CURADORIA = {
     ['Palco', 'banners montados no evento', ['p25/samba-palco', 'p25/samba-banner-verde', 'p25/samba-banner-rosa']],
   ],
   'Ginga Recife': [['Stories', 'ilustração e retícula', ['ginga-d2', 'ginga-lineup', 'ginga-programacao', 'ginga-amanha', 'ginga-hoje']]],
-  'Bloquinho do Barcha e Ziriguidum': [['Bloquinho do Barcha', 'prévia de carnaval', ['barchef/bloquinho-hoje']], ['Ziriguidum', 'atração confirmada', ['barchef/ziriguidum-maul']]],
   'Beerchef': [
     ['Motion', 'line-up animado', ['barchef/beerchef-motion']],
     ['Rock & Pop', 'ilustração anos 2000', ['beerchef-virada', 'p25/beerchef-virada-amanha', 'p25/beerchef-virada-hoje', 'beerchef-fita', 'beerchef-lineup']],
@@ -1036,10 +1029,13 @@ const arrow = d => `<svg viewBox="0 0 24 24"><path d="${d ? 'M5 12h14M13 6l6 6-6
 let totalPieces = 0, rowN = 0;
 THEMES.forEach(t => {
   let count = 0;
-  const projectsHtml = t.projects.filter(p => !p.feature).map(p => {
+  const projectsHtml = t.projects.map(p => {
     rowN++;
     let inner, thumbs = [];
-    if (CURADORIA[p.name] === 'board') {
+    if (p.feature) {
+      inner = `<div class="case-in">${DEEP_HTML}</div>`;
+      thumbs = DEEP.feed.map(([f]) => [f, '', 'feed']);
+    } else if (CURADORIA[p.name] === 'board') {
       count++;
       inner = `<div class="pp-wrap">${p.board()}</div>`;
       thumbs = ['nutriz/wakeup', 'nutriz/energy'].map(f => [f, '', 'emb', '4/5']);
@@ -1058,10 +1054,10 @@ THEMES.forEach(t => {
     while (base.length && seq.length < 14) seq.push(...base);
     const imgs = seq.map(([file, , fmt, ar, ext]) => `<img data-src="img/${file}${ext === 'mp4' ? '-poster' : ''}.jpg" alt="" style="aspect-ratio:${ar || (FMT[fmt] && FMT[fmt].ar) || '4/5'}">`).join('');
     const strip = seq.length ? `<div class="row-strip" aria-hidden="true"><div class="strip-track" style="--dur:${seq.length * 4}s">${imgs}${imgs}</div></div>` : '';
-    return `<article class="project row">
+    return `<article class="project row"${p.feature ? ' id="deepartment"' : ''}>
       ${strip}
       <button class="row-head" aria-expanded="false"><span class="row-n">${pad(rowN)}</span><span class="row-name">${esc(p.name)}</span><span class="row-kind">${esc(p.client)}</span><span class="row-plus" aria-hidden="true">+</span></button>
-      <div class="row-body"><div><div class="row-inner"><p class="row-desc">${esc(p.desc)}</p>${inner}</div></div></div>
+      <div class="row-body"><div><div class="row-inner">${p.desc ? `<p class="row-desc">${esc(p.desc)}</p>` : ''}${inner}</div></div></div>
     </article>`;
   }).join('');
   if (t.id === 'eventos') count += DEEP.feed.length + DEEP.motions.length + DEEP.print.length + 1;
@@ -1110,7 +1106,7 @@ const sio = new IntersectionObserver(entries => entries.forEach(e => {
   const id = e.target.id;
   navLinks.forEach(a => { if (a.closest('#filters') ? THEMES.some(t => t.id === id) : true) a.classList.toggle('on', a.dataset.id === id || (a.dataset.id === 'trabalhos' && THEMES.some(t => t.id === id))); });
 }), { rootMargin: '-40% 0px -55% 0px' });
-document.querySelectorAll('#deepartment, #servicos, .theme').forEach(s => sio.observe(s));
+document.querySelectorAll('#servicos, .theme').forEach(s => sio.observe(s));
 
 // Serviços: imagem que segue o cursor
 const peek = document.getElementById('peek');
