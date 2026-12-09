@@ -428,6 +428,14 @@ dialog.viewer::backdrop { background: transparent; }
 .row { background: #0A0A0A; color: var(--ink); border: 0; border-radius: 8px; padding: 0; margin-bottom: 8px; transform-origin: 50% 100%; transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
 .row:hover { transform: perspective(1400px) rotateX(5deg) translateY(-2px); box-shadow: 0 18px 30px -18px rgba(0,0,0,.5); }
 .row.open:hover { transform: none; box-shadow: none; }
+.row-strip { height: 0; overflow: hidden; margin: 0 8px; border-radius: 5px; cursor: pointer; transition: height .5s var(--ease), margin .5s var(--ease); }
+.strip-track { display: flex; height: 100%; width: max-content; animation: slide var(--dur, 40s) linear infinite; animation-play-state: paused; }
+.strip-track img { height: 100%; width: auto; flex: none; object-fit: cover; margin-right: 6px; border-radius: 3px; background: var(--surface); }
+.row:nth-child(even) .strip-track { animation-direction: reverse; }
+@media (hover: hover) and (min-width: 701px) {
+  .row:not(.open):hover .row-strip { height: 170px; margin-top: 8px; }
+  .row:not(.open):hover .strip-track { animation-play-state: running; }
+}
 .row-head { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1.25fr) minmax(0, 1fr) 36px; align-items: center; gap: 6px 18px; padding: 24px 20px; }
 .row-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
 .row-n { color: var(--muted); font-size: 13px; font-weight: 600; }
@@ -451,7 +459,7 @@ dialog.viewer::backdrop { background: transparent; }
   .row-inner { padding: 4px 14px 24px; }
   .row:hover { transform: none; box-shadow: none; }
 }
-@media (prefers-reduced-motion: reduce) { .row, .row-body, .ficha { transition: none; } .row:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .strip-track { animation: none; } .row, .row-body, .ficha { transition: none; } .row:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -1030,10 +1038,11 @@ THEMES.forEach(t => {
   let count = 0;
   const projectsHtml = t.projects.filter(p => !p.feature).map(p => {
     rowN++;
-    let inner;
+    let inner, thumbs = [];
     if (CURADORIA[p.name] === 'board') {
       count++;
       inner = `<div class="pp-wrap">${p.board()}</div>`;
+      thumbs = ['nutriz/wakeup', 'nutriz/energy'].map(f => [f, '', 'emb', '4/5']);
     } else {
       const groups = CURADORIA[p.name];
       let n = 0;
@@ -1043,8 +1052,14 @@ THEMES.forEach(t => {
       }).join('');
       count += n;
       inner = `<div class="rail">${blocks}</div>`;
+      thumbs = groups.flatMap(g => g[2]).map(k => ITEMS[k]).filter(Boolean);
     }
+    const base = thumbs.slice(0, 9), seq = [];
+    while (base.length && seq.length < 14) seq.push(...base);
+    const imgs = seq.map(([file, , fmt, ar, ext]) => `<img data-src="img/${file}${ext === 'mp4' ? '-poster' : ''}.jpg" alt="" style="aspect-ratio:${ar || (FMT[fmt] && FMT[fmt].ar) || '4/5'}">`).join('');
+    const strip = seq.length ? `<div class="row-strip" aria-hidden="true"><div class="strip-track" style="--dur:${seq.length * 4}s">${imgs}${imgs}</div></div>` : '';
     return `<article class="project row">
+      ${strip}
       <button class="row-head" aria-expanded="false"><span class="row-n">${pad(rowN)}</span><span class="row-name">${esc(p.name)}</span><span class="row-kind">${esc(p.client)}</span><span class="row-plus" aria-hidden="true">+</span></button>
       <div class="row-body"><div><div class="row-inner"><p class="row-desc">${esc(p.desc)}</p>${inner}</div></div></div>
     </article>`;
@@ -1146,11 +1161,14 @@ dlg.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passiv
 dlg.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
 // Protótipo: abre e fecha cada projeto
 document.addEventListener('click', e => {
-  const h = e.target.closest('.row-head'); if (!h) return;
+  const h = e.target.closest('.row-head, .row-strip'); if (!h) return;
   const r = h.closest('.row'), o = r.classList.toggle('open');
   r.querySelector('.row-head').setAttribute('aria-expanded', o);
   if (o) r.querySelectorAll('video[autoplay]').forEach(v => { v.muted = true; v.play().catch(() => {}); vio.observe(v); });
 });
+// Tiras de prévia: carregam quando a faixa chega perto da tela
+const stripIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); stripIO.unobserve(e.target); }), { rootMargin: '400px 0px' });
+document.querySelectorAll('.row').forEach(r => stripIO.observe(r));
 // Protótipo: ficha da seção em que a pessoa está
 const fichas = [...document.querySelectorAll('.ficha')];
 const secIds = fichas.map(f => f.dataset.id);
