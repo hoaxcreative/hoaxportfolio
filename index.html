@@ -609,9 +609,19 @@ const FMT = {
 const THEMES = [
   {
     id: 'eventos', short: 'Eventos', title: 'Eventos & live marketing',
-    desc: 'A campanha completa da Deepartment e as festas do Barchef, cliente fixo, cada uma com linguagem própria. Da primeira arte de lote ao banner de palco.',
+    desc: 'A campanha completa da Deepartment, a marca do Bloco Bebe Demais e as festas do Barchef, cliente fixo, cada uma com linguagem própria. Da primeira arte de lote ao banner de palco.',
     projects: [
       { name: 'Deepartment', feature: true, client: 'Festa de 12 anos / campanha completa', desc: '' },
+      { name: 'Bloco Bebe Demais', client: 'Bloco de carnaval / Serrambi', desc: 'Identidade do quarto ano do bloco: letreiro com estrelas em azul e amarelo, sóis recortados e a frase do ano, "Não é alcoolismo se for em Serrambi". A marca foi parar na caneca de alumínio e no cordão que a galera levou pro bloco.',
+        items: [
+          ['bebe/logo', 'Logo / Ano IV', 'logo', '1600/970'],
+          ['bebe/versoes', 'Versões de cor', 'ident', '1600/1598'],
+          ['bebe/frase', 'A frase do ano', 'ident', '1600/1200'],
+          ['bebe/icones', 'Sóis e estrelas', 'ident', '1600/610'],
+          ['bebe/caneca', 'Caneca de alumínio', 'foto', '1350/1800'],
+          ['bebe/cordao', 'Cordão / mockup', 'mock', '1240/1416'],
+          ['bebe/festa', 'Caneca e cordão no bloco', 'foto', '1026/1360'],
+        ] },
       { name: 'Ensaios de Carnaval', client: 'Evento / Barchef', desc: 'Ensaios de Carnaval do Barchef com o Sambarrasta, no Espaço Capibaribe. A campanha abriu só com ilustração: personagens de carnaval em traço de pincel colorido, faixas recortadas e duas paletas, verde e creme. Depois vieram as versões com foto da atração, com o casario do Recife em blocos de cor na base: lantejoula de noite, fitas de dia.',
         items: [
           ['ensaios/fitas', 'Lote promo esgota hoje / fitas', 'feed'],
@@ -938,7 +948,7 @@ function piece({ src, title, fmt, ar, project, poster, cls = '', caption = true,
 
 // Ordem de destaque: temas e projetos mais fortes primeiro
 const DESTAQUE = {
-  eventos: ['Deepartment', 'Ensaios de Carnaval', 'Samba do Barcha', 'Ginga Recife', 'Beerchef'],
+  eventos: ['Deepartment', 'Bloco Bebe Demais', 'Ensaios de Carnaval', 'Samba do Barcha', 'Ginga Recife', 'Beerchef'],
   social: ['Sora', 'Akira', 'Helena Rios', 'Lucinha Cascão', 'Xerém Marisqueira'],
   marca: ['Açayba', 'TAM Outfitness', 'Cora', 'Terranutri', 'Nutriz Food', 'Fresh Coolra', 'Hoax', 'Display de mesa iFood'],
   digital: ['KOVA'],
@@ -996,6 +1006,10 @@ THEMES.find(t => t.id === 'marca').projects.push({ name: 'TAM Outfitness', clien
     ['tam/ia-det-vinho', 'Detalhe do símbolo (imagem feita por IA)', 'mock', '1000/1164'],
   ] });
 const CURADORIA = {
+  'Bloco Bebe Demais': [
+    ['Marca', 'logo, cores, frase e ícones', ['bebe/logo', 'bebe/versoes', 'bebe/frase']],
+    ['No bloco', 'caneca e cordão', ['bebe/caneca', 'bebe/cordao', 'bebe/festa']],
+  ],
   'Ensaios de Carnaval': [
     ['Lote promo / ilustração', 'primeira linha, sem foto', ['ensaios/ilustra-quarta-feed', 'ensaios/ilustra-hoje-story']],
     ['Lote promo / foto', 'duas versões de foto', ['ensaios/lantejoula-hoje', 'ensaios/fitas']],
