@@ -487,10 +487,14 @@ const THEMES = [
     desc: 'Campanha de venda de ingresso do anúncio ao dia da festa: line-up, viradas de lote, motion, vídeo e as peças que vão para o evento.',
     projects: [
       { name: 'Deepartment', feature: true },
-      { name: 'Ensaios de Carnaval', client: 'Evento / Barchef', desc: 'Ensaios de Carnaval do Barchef com o Sambarrasta, no Espaço Capibaribe. O casario do Recife em blocos de cor fecha a base de todas as peças, com fitas de carnaval no céu e a foto da atração no centro. Cada virada de lote ganhou uma foto e um clima: lantejoula de noite, fitas de dia.',
+      { name: 'Ensaios de Carnaval', client: 'Evento / Barchef', desc: 'Ensaios de Carnaval do Barchef com o Sambarrasta, no Espaço Capibaribe. A campanha abriu só com ilustração: personagens de carnaval em traço de pincel colorido, faixas recortadas e duas paletas, verde e creme. Depois vieram as versões com foto da atração, com o casario do Recife em blocos de cor na base: lantejoula de noite, fitas de dia.',
         items: [
           ['ensaios/fitas', 'Lote promo esgota hoje / fitas', 'feed'],
           ['ensaios/lantejoula-hoje', 'Lote promo esgota hoje / lantejoula', 'feed'],
+          ['ensaios/ilustra-hoje-feed', 'Lote promo esgota hoje / ilustração', 'feed'],
+          ['ensaios/ilustra-quarta-feed', 'Lote promo esgota quarta-feira / ilustração', 'feed'],
+          ['ensaios/ilustra-hoje-story', 'Lote promo esgota hoje / ilustração', 'story'],
+          ['ensaios/ilustra-quarta-story', 'Lote promo esgota quarta-feira / ilustração', 'story'],
         ] },
       { name: 'Beerchef', client: 'Evento / Barchef', desc: 'Duas linguagens para o mesmo festival: colagem retrô com globo espelhado e referências de pista, e ilustração pop anos 2000 com fita cassete e celular de teclinha para a edição Rock & Pop.',
         items: [
@@ -861,7 +865,8 @@ THEMES.find(t => t.id === 'marca').projects.push({ name: 'TAM Outfitness', clien
   ] });
 const CURADORIA = {
   'Ensaios de Carnaval': [
-    ['Lote promo', 'duas versões de foto', ['ensaios/lantejoula-hoje', 'ensaios/fitas']],
+    ['Lote promo / ilustração', 'primeira linha, sem foto', ['ensaios/ilustra-quarta-feed', 'ensaios/ilustra-hoje-feed', 'ensaios/ilustra-quarta-story', 'ensaios/ilustra-hoje-story']],
+    ['Lote promo / foto', 'duas versões de foto', ['ensaios/lantejoula-hoje', 'ensaios/fitas']],
   ],
   'Samba do Barcha': [
     ['Stories', 'ilustração', ['samba-ultimos', 'samba-2anos-roda', 'samba-pandeiro']],
