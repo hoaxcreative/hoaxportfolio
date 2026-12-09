@@ -87,13 +87,6 @@ button { font: inherit; color: inherit; }
 .top .brand { transition: opacity .3s; }
 .top:not(.solid) .brand { opacity: 0; pointer-events: none; }
 
-/* Faixas de trabalhos rolando */
-.wall { display: grid; gap: 12px; overflow: hidden; padding-block: 12px; scroll-margin-top: 64px; }
-.wall-row { display: flex; gap: 12px; width: max-content; animation: wallX 90s linear infinite; will-change: transform; }
-.wall-row:nth-child(2) { animation-direction: reverse; animation-duration: 100s; }
-.wall:hover .wall-row { animation-play-state: paused; }
-@keyframes wallX { to { transform: translateX(-50%); } }
-.wall .piece { height: clamp(220px, 24vw, 360px); width: auto; aspect-ratio: var(--ar); flex: none; }
 
 /* Letreiro de clientes */
 .marquee { border-block: 1px solid var(--line); overflow: hidden; padding-block: 22px; white-space: nowrap; }
@@ -247,7 +240,7 @@ dialog.viewer::backdrop { background: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .wall-row, .marquee-track, .glow, .hero-down svg { animation: none; }
+  .marquee-track, .glow, .hero-down svg { animation: none; }
   .logo-anim path, .hero-sub .m span { animation: none; transform: none; opacity: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .piece img, .piece video { transition: none; }
@@ -405,10 +398,19 @@ dialog.viewer::backdrop { background: transparent; }
     <svg class="logo-anim" viewBox="55 420 970 285" role="img" aria-label="hoax"><path style="--i:0" d="M65.05,684.5l53.13-97.41v-100.22l-53.94-51.92v-2.42l61.58-44.28,2.41,2.01.4,99.42v80.9c14.89-64.4,54.34-90.16,85.74-90.16,33.41,0,55.14,28.58,55.14,75.27v30.99l53.13,97.81v2.41h-116.73v-2.41l53.13-97v-4.43c0-14.09-21.33-34.62-58.37-34.62s-63.19,18.92-72.05,29.79v8.45l53.13,97.81v2.41h-116.73v-2.41Z"/><path style="--i:1" d="M323.45,585.88c0-61.18,43.07-105.46,103.04-105.46s101.83,44.68,101.83,105.46-41.86,105.86-101.83,105.86-103.04-45.08-103.04-105.86ZM426.09,623.72c62.39,0,91.37-16.9,91.37-37.84s-28.98-37.43-91.37-37.43-91.77,16.91-91.77,37.43,28.98,37.84,91.77,37.84Z"/><path style="--i:2" d="M546.44,634.19c0-46.69,43.07-60.38,86.14-60.38,28.58-.4,58.37,4.03,79.3,9.26v-2.01c0-19.32-27.37-32.61-66.82-32.61-18.11,0-45.08,4.43-68.42,15.7h-2.01l-12.48-63.6c38.64-14.89,57.96-19.72,90.56-19.72,54.74,0,70.03,41.05,70.03,85.33v23.75l50.72,75.27v2.41l-61.98,24.15-2.01-2.01,2.82-78.89c-12.88,37.03-42.67,80.9-96.6,80.9-37.84,0-69.23-22.14-69.23-57.56ZM643.85,623.72c39.85,0,65.61-16.9,68.02-21.73v-10.47c-30.99-7.24-53.94-7.24-78.49-7.24-29.79,0-53.13,4.43-53.13,17.71,0,14.89,23.75,21.73,63.6,21.73Z"/><path style="--i:3" d="M778.28,684.1l88.55-83.32,25.36-27.77-113.51-109.48-.4-2.82h96.6l22.14,108.68,20.53-24.96-16.5-80.9v-2.82h113.51l.4,2.82-86.94,83.32-25.76,28.18,113.51,109.08v2.82h-95.8l-22.14-108.68-20.53,24.96,16.1,80.9v2.82h-114.71l-.4-2.82Z"/></svg>
     <h1 class="hero-sub" aria-label="Hoax Studio criativo"><span class="w"><span class="m"><span style="--i:0">S</span></span><span class="m"><span style="--i:1">T</span></span><span class="m"><span style="--i:2">U</span></span><span class="m"><span style="--i:3">D</span></span><span class="m"><span style="--i:4">I</span></span><span class="m"><span style="--i:5">O</span></span></span> <span class="w"><span class="m"><span style="--i:6">C</span></span><span class="m"><span style="--i:7">R</span></span><span class="m"><span style="--i:8">I</span></span><span class="m"><span style="--i:9">A</span></span><span class="m"><span style="--i:10">T</span></span><span class="m"><span style="--i:11">I</span></span><span class="m"><span style="--i:12">V</span></span><span class="m"><span style="--i:13">O</span></span></span></h1>
   </div>
-  <a class="hero-down" href="#obras" aria-label="Ver trabalhos"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+  <a class="hero-down" href="#main" aria-label="Ver trabalhos"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
 </section>
 
-<div class="wall" id="obras" aria-label="Seleção de trabalhos"></div>
+<main id="main">
+  <section class="case" id="deepartment"></section>
+  <section class="work" id="trabalhos">
+    <div class="wrap work-head reveal">
+      <h2 class="display">Trabalhos</h2>
+    </div>
+    <div class="filters"><div class="wrap filters-inner" id="filters"></div></div>
+    <div class="wrap" id="themes"></div>
+  </section>
+</main>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
@@ -427,16 +429,6 @@ dialog.viewer::backdrop { background: transparent; }
 </section>
 <div class="svc-peek" id="peek" aria-hidden="true"></div>
 
-<main id="main">
-  <section class="case" id="deepartment"></section>
-  <section class="work" id="trabalhos">
-    <div class="wrap work-head reveal">
-      <h2 class="display">Trabalhos</h2>
-    </div>
-    <div class="filters"><div class="wrap filters-inner" id="filters"></div></div>
-    <div class="wrap" id="themes"></div>
-  </section>
-</main>
 
 <footer class="wrap">
   <p class="eyebrow">Tem um evento, uma marca ou um lançamento vindo aí?</p>
@@ -467,6 +459,7 @@ const FMT = {
   reels:  { label: 'Capa de reels', ar: '871/1530' },
   reels9: { label: 'Capa de reels', ar: '9/16' },
   motion: { label: 'Motion', ar: '4/5' },
+  motionS:{ label: 'Motion', ar: '3/5' },
   video:  { label: 'Reels', ar: '9/16' },
   pdv:    { label: 'Mockup PDV', ar: '3/2' },
   foto:   { label: 'Foto de produto' },
@@ -501,12 +494,18 @@ const THEMES = [
         ] },
       { name: 'Beerchef', client: 'Evento / Barchef', desc: 'Duas linguagens para o mesmo festival: colagem retrô com globo espelhado e referências de pista, e ilustração pop anos 2000 com fita cassete e celular de teclinha para a edição Rock & Pop.',
         items: [
+          ['barchef/beerchef-motion', 'Line-up em motion', 'motionS', '', 'mp4'],
           ['beerchef-virada', 'Virada de lote amanhã', 'story'],
           ['beerchef-fita', 'Virada de lote / fita cassete', 'story'],
           ['beerchef-prevenda', 'Pré-venda esgota amanhã', 'story'],
           ['beerchef-hoje', 'Lote esgota hoje', 'story'],
           ['beerchef-amanha', 'Lote esgota amanhã', 'story'],
           ['beerchef-lineup', 'Lote esgota amanhã / line-up', 'story'],
+        ] },
+      { name: 'Bloquinho do Barcha e Ziriguidum', client: 'Eventos / Barchef', desc: 'Duas festas do Barchef com linguagens opostas: a prévia de carnaval com Orquestra do Babá e Otto, em vermelho de bloco com máscara de mosaico, e o Ziriguidum com Maul, em pôr do sol de faixas e lettering geométrico.',
+        items: [
+          ['barchef/bloquinho-hoje', 'Bloquinho do Barcha / lote promocional esgota hoje', 'story'],
+          ['barchef/ziriguidum-maul', 'Ziriguidum / atração confirmada: Maul', 'story'],
         ] },
       { name: 'Ginga Recife', client: 'Evento / Barchef', desc: 'Festa em dia de jogo do Brasil, com Marcelo D2 na programação. Verde e amarelo, retícula de jornal esportivo, gramado e arquibancada ilustrada.',
         items: [
@@ -567,6 +566,18 @@ const THEMES = [
           ['akira-sextou', 'Sextou no Akira Ramen', 'story'],
           ['akira-abertos', 'Estamos abertos / domingo', 'story'],
           ['akira-conexao-japao', 'Conexão Akira Japão', 'feed'],
+        ] },
+      { name: 'Helena Rios', client: 'Dermatologista', desc: 'Capas de reels com retrato da médica e títulos curtos, e carrosséis educativos sobre pele com close de rosto e perguntas diretas.',
+        items: [
+          ['helena-lipedema', 'Lipedema: cuidado além da estética', 'story'],
+          ['helena-bomdiape', 'Entrevista Bom Dia PE', 'story'],
+          ['helena-outubrorosa', 'Outubro Rosa', 'story'],
+          ['helena-tecnologias', 'Tecnologias da beleza', 'reels'],
+          ['p25/helena-adesivos', 'Adesivos para espinha funcionam?', 'feedS'],
+          ['p25/helena-rosacea', 'Rosácea ou pele sensível?', 'feedS'],
+          ['p25/helena-fps', 'FPS: quanto maior, melhor?', 'feedS'],
+          ['p25/helena-barba', 'Barba bem cuidada', 'feedS'],
+          ['p25/helena-esfoliar', 'Preciso mesmo esfoliar o corpo?', 'feedS'],
         ] },
       { name: 'Lucinha Cascão', client: 'Café', desc: 'Posts de cardápio e datas comemorativas. Fotografia clara, lettering vazado no Dia do Café e setas desenhadas à mão apontando cada item do pedido.',
         items: [
@@ -787,8 +798,8 @@ function piece({ src, title, fmt, ar, project, poster, cls = '', caption = true,
 
 // Ordem de destaque: temas e projetos mais fortes primeiro
 const DESTAQUE = {
-  eventos: ['Deepartment', 'Ensaios de Carnaval', 'Samba do Barcha', 'Ginga Recife', 'Beerchef'],
-  social: ['Sora', 'Akira', 'Lucinha Cascão', 'Xerém Marisqueira'],
+  eventos: ['Deepartment', 'Ensaios de Carnaval', 'Samba do Barcha', 'Ginga Recife', 'Beerchef', 'Bloquinho do Barcha e Ziriguidum'],
+  social: ['Sora', 'Akira', 'Helena Rios', 'Lucinha Cascão', 'Xerém Marisqueira'],
   marca: ['Açayba', 'TAM Outfitness', 'Cora', 'Terranutri', 'Nutriz Food', 'Fresh Coolra', 'Hoax', 'Display de mesa iFood'],
   digital: ['KOVA'],
   editorial: ['Real Fight Club', 'Revista Avante‑Gard'],
@@ -854,10 +865,12 @@ const CURADORIA = {
   ],
   'Samba do Barcha': [
     ['Stories', 'ilustração', ['samba-ultimos', 'samba-2anos-roda', 'samba-pandeiro']],
+    ['Line-up', '', ['p25/samba-deb-lima', 'p25/samba-math-gomes', 'p25/samba-quem-deixar']],
     ['Palco', 'banners montados no evento', ['p25/samba-palco', 'p25/samba-banner-verde', 'p25/samba-banner-rosa']],
   ],
-  'Ginga Recife': [['Stories', 'ilustração', ['ginga-d2', 'ginga-lineup', 'ginga-programacao']]],
-  'Beerchef': [['Stories', 'colagem e ilustração', ['beerchef-virada', 'beerchef-fita', 'beerchef-lineup']]],
+  'Ginga Recife': [['Stories', 'ilustração e retícula', ['ginga-d2', 'ginga-lineup', 'ginga-programacao', 'ginga-amanha', 'ginga-hoje']]],
+  'Bloquinho do Barcha e Ziriguidum': [['Bloquinho do Barcha', 'prévia de carnaval', ['barchef/bloquinho-hoje']], ['Ziriguidum', 'atração confirmada', ['barchef/ziriguidum-maul']]],
+  'Beerchef': [['Motion', 'line-up animado', ['barchef/beerchef-motion']], ['Stories', 'colagem e ilustração', ['beerchef-virada', 'beerchef-fita', 'beerchef-prevenda', 'beerchef-lineup']]],
   'Sora': [
     ['Carrossel', 'Dá pra casar em Carneiros morando longe?', ['sora/longe-01', 'sora/longe-03', 'sora/longe-05']],
     ['Carrossel', 'O que a noiva diz x o que ela quer dizer', ['sora/noiva-01', 'sora/noiva-02', 'sora/noiva-05']],
@@ -869,8 +882,12 @@ const CURADORIA = {
     ['Feed', 'Conexão Akira Japão', ['akira-conexao-japao']],
     ['Stories', 'campanhas da semana', ['akira-quarta', 'akira-sextou', 'akira-oniguiri-story']],
   ],
-  'Lucinha Cascão': [['Feed', '', ['p25/lucinha-dia-do-cafe', 'p25/lucinha-banoffee']]],
-  'Xerém Marisqueira': [['Feed', '', ['p25/xerem-happy-hour', 'p25/xerem-happy-wine']]],
+  'Helena Rios': [
+    ['Capas de reels', '', ['helena-lipedema', 'helena-bomdiape', 'helena-outubrorosa', 'helena-tecnologias']],
+    ['Carrosséis', 'capas', ['p25/helena-adesivos', 'p25/helena-rosacea', 'p25/helena-fps', 'p25/helena-esfoliar']],
+  ],
+  'Lucinha Cascão': [['Feed', '', ['p25/lucinha-dia-do-cafe', 'p25/lucinha-refrescante', 'p25/lucinha-banoffee']]],
+  'Xerém Marisqueira': [['Feed', '', ['p25/xerem-happy-hour', 'p25/xerem-happy-wine', 'p25/xerem-camarao']]],
   'Açayba': [
     ['Brand toolkit', '', ['acayba/kit-marca']],
     ['Ponto de venda', '', ['acayba/quiosque', 'acayba/carrinho', 'acayba/cardapio-mockup', 'acayba/uniforme']],
@@ -912,7 +929,7 @@ THEMES.forEach(t => {
     const groups = CURADORIA[p.name];
     let n = 0;
     const blocks = groups.map(([label, note, keys]) => {
-      const pieces = keys.map(k => ITEMS[k]).filter(Boolean).map(([file, title, fmt, ar, ext]) => { n++; return piece({ src: `img/${file}.${ext || 'jpg'}`, title, fmt, ar, project: p.name }); }).join('');
+      const pieces = keys.map(k => ITEMS[k]).filter(Boolean).map(([file, title, fmt, ar, ext]) => { n++; return piece({ src: `img/${file}.${ext || 'jpg'}`, title, fmt, ar, project: p.name, poster: `img/${file}-poster.jpg` }); }).join('');
       return `<div class="rg"><div class="rg-label"><b>${esc(label)}</b>${note ? `<span>${esc(note)}</span>` : ''}</div><div class="rg-items">${pieces}</div></div>`;
     }).join('');
     count += n;
@@ -934,21 +951,6 @@ const brands = [...new Set(THEMES.flatMap(t => t.projects.map(p => p.name)).filt
 const run = brands.map(b => `<span>${esc(b)}</span>`).join('');
 document.getElementById('marquee').innerHTML = run + run;
 
-// Parede do topo: três colunas rolando, com motion no meio
-const byTitle = src => all.findIndex(it => it.src === src);
-const WALL = [
-  ['video/deep-timetable.mp4', 'img/sora/longe-01.jpg', 'img/akira-conexao-japao.jpg', 'img/ensaios/fitas.jpg', 'img/deep/e-hoje.jpg', 'img/tam/ia-det-vinho.jpg', 'img/samba-ultimos.jpg', 'img/sora/cor-01.jpg', 'video/deep-virada-galera.mp4', 'img/terranutri-food.jpg'],
-  ['img/ensaios/lantejoula-hoje.jpg', 'img/deep/flyer-12anos.jpg', 'img/ginga-d2.jpg', 'video/deep-e-hoje-2.mp4', 'img/sora/noiva-01.jpg', 'img/acayba/quiosque.jpg', 'img/beerchef-virada.jpg', 'img/sora/mono-01.jpg', 'video/deep-vibe.mp4', 'img/deep/dnox.jpg'],
-];
-document.getElementById('obras').innerHTML = WALL.map(col => {
-  const cells = col.map(src => {
-    const i = byTitle(src); if (i < 0) return '';
-    const it = all[i];
-    const media = it.isVid ? `<video src="${it.src}" muted autoplay loop playsinline preload="auto" poster="${it.poster}" aria-hidden="true"></video>` : `<img src="${it.src}" alt="" decoding="async">`;
-    return `<button class="piece" type="button" data-i="${i}" style="--ar:${it.fmt.ar || '4/5'}" aria-label="${esc(it.project + ': ' + it.title)}" tabindex="-1">${media}<span class="cap">${esc(it.project)}</span></button>`;
-  }).join('');
-  return `<div class="wall-row">${cells}${cells}</div>`;
-}).join('');
 
 // Vídeos: tocam sozinhos (mudos, em loop); fora da tela pausam e voltam a tocar quando aparecem
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
