@@ -163,6 +163,13 @@ button { font: inherit; color: inherit; }
 .work-head h2 { font-size: clamp(48px, 8vw, 140px); }
 .filters { position: sticky; top: 0; z-index: 10; background: rgba(10,10,10,.96); border-bottom: 1px solid var(--line); margin-bottom: 8px; transition: top .4s var(--ease); }
 .top:not(.hide) ~ main .filters { top: 64px; }
+@media (max-width: 999px) { .filters, .top:not(.hide) ~ main .filters { top: 0; } .work .filters { background: #ECE5D8; } }
+@media (max-width: 700px) {
+  .row .rg-items { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: -20px; padding-right: 20px; overscroll-behavior-x: contain; }
+  .row .rg-items::-webkit-scrollbar { display: none; }
+  .row .rail .rg-items .piece { height: min(62vw, 300px); width: auto; flex: none; scroll-snap-align: start; }
+  .row .rg-label { flex-wrap: wrap; row-gap: 2px; }
+}
 .filters-inner { display: flex; gap: 6px 28px; overflow-x: auto; scrollbar-width: none; padding-block: 16px; }
 .filters a { text-decoration: none; white-space: nowrap; font-weight: 700; font-size: 15px; color: var(--muted); display: inline-flex; gap: 6px; align-items: baseline; transition: color .2s; position: relative; }
 .filters a sup { font-size: 10.5px; font-weight: 600; }
@@ -994,9 +1001,9 @@ const CURADORIA = {
     ['Lote promo / foto', 'duas versões de foto', ['ensaios/lantejoula-hoje', 'ensaios/fitas']],
   ],
   'Samba do Barcha': [
-    ['Edição de 2 anos / ilustração azul', 'feed, carrossel e viradas de lote', ['samba2/carrossel-capa', 'samba2/e-hoje', 'samba2/barcha-day', 'samba-2anos-radio', 'samba-2anos-roda']],
+    ['Edição de 2 anos / campanha', 'line-up, carrossel, feed e viradas de lote', ['p25/samba-2anos-lineup', 'samba2/carrossel-capa', 'samba2/e-hoje', 'samba2/barcha-day', 'samba-2anos-radio', 'samba-2anos-roda']],
     ['Edição de 2 anos / atrações e convites', 'um story por artista, convite e aniversários', ['samba2/lipe-lucena', 'samba2/nuzio-medeiros', 'samba2/convite', 'samba2/aniversario-feed']],
-    ['Edição de 2 anos / impressos', 'line-up, table tent e crachás da equipe', ['p25/samba-2anos-lineup', 'samba2/table-tent', 'samba2/cracha-mockup']],
+    ['Edição de 2 anos / impressos', 'table tent e crachás da equipe', ['samba2/table-tent', 'samba2/cracha-mockup']],
     ['Foto com textura', 'atrações de outras edições', ['p25/samba-deb-lima', 'p25/samba-math-gomes', 'p25/samba-quem-deixar']],
     ['Sol e casario', 'edição de julho', ['samba-promo', 'p25/samba-esgota-hoje']],
     ['Ilustração / mesa de bar', 'edição de 1 ano', ['samba-ultimos', 'samba-pandeiro']],
@@ -1121,7 +1128,7 @@ let lastY = 0;
 addEventListener('scroll', () => {
   const y = scrollY;
   topBar.classList.toggle('solid', y > 40);
-  topBar.classList.toggle('hide', y > 600 && y > lastY);
+  topBar.classList.toggle('hide', y > 600 && (y > lastY || innerWidth < 1000));
   lastY = y;
 }, { passive: true });
 
