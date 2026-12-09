@@ -382,9 +382,95 @@ dialog.viewer::backdrop { background: transparent; }
   .nz-spec { grid-template-columns: minmax(0, 1fr); }
   .nz-banner { aspect-ratio: 1400 / 788; }
 }
+
+/* ===== Protótipo: fichas laterais + trabalhos em lista ===== */
+:root { --side: 200px; --creme: #ECE5D8; --creme-ink: #14110E; --creme-mut: #6B645B; }
+.fichas { display: none; }
+.ficha { --c: var(--accent); --t: #0A0A0A; background: var(--c); color: var(--t); text-decoration: none; border-radius: 7px; display: flex; flex-direction: column; justify-content: space-between; font-weight: 700; transition: flex-grow .55s var(--ease), background .3s, color .3s, transform .25s var(--ease); min-width: 0; }
+.ficha small { font-size: 10px; font-weight: 600; opacity: .7; letter-spacing: .04em; }
+.ficha.on { background: #0A0A0A; color: var(--ink); }
+.ficha.on small { color: var(--accent); opacity: 1; }
+.ficha:nth-of-type(2) { --c: #EA5814; }
+.ficha:nth-of-type(3) { --c: #B9430F; --t: #F6EFE6; }
+.ficha:nth-of-type(4) { --c: #6E3418; --t: #F6EFE6; }
+.ficha:nth-of-type(5) { --c: #D9B48A; }
+.ficha:nth-of-type(6) { --c: #C9BCA6; }
+@media (min-width: 1000px) {
+  body { padding-left: var(--side); }
+  .top { display: none; }
+  .filters, .top:not(.hide) ~ main .filters { top: 0; }
+  html { scroll-padding-top: 0; }
+  .fichas { display: flex; flex-direction: column; gap: 8px; position: fixed; z-index: 30; left: 0; top: 0; bottom: 0; width: var(--side); padding: 16px 12px 12px; background: var(--creme); }
+  .f-logo { color: var(--accent); padding: 4px 6px 14px; display: block; }
+  .f-logo svg { height: 30px; width: auto; display: block; fill: currentColor; }
+  .ficha { flex: 0 0 66px; padding: 10px 12px; font-size: 14px; }
+  .ficha.on { flex: 1 1 auto; font-size: 18px; }
+  .ficha:not(.on):hover { transform: translateX(5px); }
+  .f-cta { justify-content: center; padding: 12px 10px; font-size: 13px; }
+}
+@media (max-width: 999px) {
+  body { padding-bottom: 70px; }
+  .fichas { display: flex; gap: 5px; position: fixed; z-index: 30; left: 6px; right: 6px; bottom: 6px; height: 54px; }
+  .f-logo, .f-cta { display: none; }
+  .ficha { flex: 1 1 0; padding: 6px 8px; font-size: 11.5px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+  .ficha.on { flex-grow: 1.9; }
+  .ficha small { font-size: 9px; }
+}
+
+/* Trabalhos em fundo creme, projetos como faixas pretas */
+.work { background: var(--creme); color: var(--creme-ink); padding-bottom: clamp(64px, 8vw, 120px); margin-top: clamp(40px, 6vw, 80px); }
+.work .filters { background: rgba(236,229,216,.97); border-color: #D6CCBB; }
+.work .filters a { color: var(--creme-mut); }
+.work .filters a:hover, .work .filters a.on { color: var(--creme-ink); }
+.work .theme-head p { color: var(--creme-mut); }
+.work .theme-head { margin-bottom: 22px; }
+.work .theme-head h2 { font-size: clamp(34px, 4.6vw, 76px); }
+.row { background: #0A0A0A; color: var(--ink); border: 0; border-radius: 8px; padding: 0; margin-bottom: 8px; transform-origin: 50% 100%; transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.row:hover { transform: perspective(1400px) rotateX(5deg) translateY(-2px); box-shadow: 0 18px 30px -18px rgba(0,0,0,.5); }
+.row.open:hover { transform: none; box-shadow: none; }
+.row-strip { height: 118px; overflow: hidden; margin: 8px 8px 0; border-radius: 5px; cursor: pointer; transition: height .45s var(--ease), margin .45s var(--ease); }
+.strip-track { display: flex; height: 100%; width: max-content; animation: slide var(--dur, 40s) linear infinite; }
+.strip-track img { height: 100%; width: auto; flex: none; object-fit: cover; margin-right: 6px; border-radius: 3px; background: var(--surface); }
+.row:nth-child(even) .strip-track { animation-direction: reverse; }
+.row:hover .row-strip { height: 176px; }
+.row.open .row-strip { height: 0; margin-top: 0; }
+.row-head { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1.25fr) minmax(0, 1fr) 36px; align-items: center; gap: 6px 18px; padding: 18px 20px; }
+.row-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.row-n { color: var(--muted); font-size: 13px; font-weight: 600; }
+.row-name { font-weight: 900; text-transform: uppercase; letter-spacing: -.012em; line-height: 1; font-size: clamp(20px, 2.2vw, 34px); }
+.row-kind { color: var(--muted); font-size: 14px; }
+.row-plus { justify-self: end; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid #34302C; color: var(--accent); font-size: 20px; line-height: 1; transition: transform .35s var(--ease), background .2s, color .2s; }
+.row:hover .row-plus { background: var(--accent); color: #0A0A0A; border-color: var(--accent); }
+.row.open .row-plus { transform: rotate(45deg); }
+.row-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.row-body > div { overflow: hidden; min-height: 0; }
+.row.open .row-body { grid-template-rows: 1fr; }
+.row-inner { padding: 4px 20px 30px; }
+.row-desc { margin: 0 0 24px 58px; color: var(--muted); max-width: 70ch; font-size: 16px; }
+.row .rail { padding-left: 58px; }
+@media (max-width: 700px) {
+  .row-head { grid-template-columns: 28px minmax(0, 1fr) 32px; padding: 14px; }
+  .row-kind { grid-column: 2; grid-row: 2; font-size: 13px; }
+  .row-plus { grid-column: 3; grid-row: 1 / span 2; }
+  .row-desc { margin-left: 0; }
+  .row .rail { padding-left: 0; }
+  .row-inner { padding: 4px 14px 24px; }
+  .row-strip { height: 96px; }
+  .row:hover { transform: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .strip-track { animation: none; } .row, .row-strip, .row-body, .ficha { transition: none; } .row:hover { transform: none; } }
 </style>
 </head>
 <body>
+<nav class="fichas" aria-label="Seções">
+  <a class="f-logo" href="#inicio" aria-label="Hoax Studio, início"><svg class="logo-hoax" viewBox="60 425 960 270" role="img" aria-label="hoax"><path d="M65.05,684.5l53.13-97.41v-100.22l-53.94-51.92v-2.42l61.58-44.28,2.41,2.01.4,99.42v80.9c14.89-64.4,54.34-90.16,85.74-90.16,33.41,0,55.14,28.58,55.14,75.27v30.99l53.13,97.81v2.41h-116.73v-2.41l53.13-97v-4.43c0-14.09-21.33-34.62-58.37-34.62s-63.19,18.92-72.05,29.79v8.45l53.13,97.81v2.41h-116.73v-2.41Z M323.45,585.88c0-61.18,43.07-105.46,103.04-105.46s101.83,44.68,101.83,105.46-41.86,105.86-101.83,105.86-103.04-45.08-103.04-105.86ZM426.09,623.72c62.39,0,91.37-16.9,91.37-37.84s-28.98-37.43-91.37-37.43-91.77,16.91-91.77,37.43,28.98,37.84,91.77,37.84Z M546.44,634.19c0-46.69,43.07-60.38,86.14-60.38,28.58-.4,58.37,4.03,79.3,9.26v-2.01c0-19.32-27.37-32.61-66.82-32.61-18.11,0-45.08,4.43-68.42,15.7h-2.01l-12.48-63.6c38.64-14.89,57.96-19.72,90.56-19.72,54.74,0,70.03,41.05,70.03,85.33v23.75l50.72,75.27v2.41l-61.98,24.15-2.01-2.01,2.82-78.89c-12.88,37.03-42.67,80.9-96.6,80.9-37.84,0-69.23-22.14-69.23-57.56ZM643.85,623.72c39.85,0,65.61-16.9,68.02-21.73v-10.47c-30.99-7.24-53.94-7.24-78.49-7.24-29.79,0-53.13,4.43-53.13,17.71,0,14.89,23.75,21.73,63.6,21.73Z M778.28,684.1l88.55-83.32,25.36-27.77-113.51-109.48-.4-2.82h96.6l22.14,108.68,20.53-24.96-16.5-80.9v-2.82h113.51l.4,2.82-86.94,83.32-25.76,28.18,113.51,109.08v2.82h-95.8l-22.14-108.68-20.53,24.96,16.1,80.9v2.82h-114.71l-.4-2.82Z"/></svg></a>
+  <a class="ficha" href="#inicio" data-id="inicio"><small>01</small><span>Início</span></a>
+  <a class="ficha" href="#deepartment" data-id="deepartment"><small>02</small><span>Case</span></a>
+  <a class="ficha" href="#servicos" data-id="servicos"><small>03</small><span>Serviços</span></a>
+  <a class="ficha" href="#trabalhos" data-id="trabalhos"><small>04</small><span>Trabalhos</span></a>
+  <a class="ficha" href="#contato" data-id="contato"><small>05</small><span>Contato</span></a>
+  <a class="btn btn-accent f-cta" href="mailto:hoaxcreativestudio@gmail.com?subject=Or%C3%A7amento%20Hoax%20Studio&amp;body=Oi%2C%20Hoax!%20Queria%20um%20or%C3%A7amento%20para%3A%0A%0A">Pedir orçamento</a>
+</nav>
 <header class="top" id="top">
   <div class="top-inner">
     <a class="brand" href="#inicio" aria-label="Hoax Studio, início"><svg class="logo-hoax" viewBox="60 425 960 270" role="img" aria-label="hoax"><path d="M65.05,684.5l53.13-97.41v-100.22l-53.94-51.92v-2.42l61.58-44.28,2.41,2.01.4,99.42v80.9c14.89-64.4,54.34-90.16,85.74-90.16,33.41,0,55.14,28.58,55.14,75.27v30.99l53.13,97.81v2.41h-116.73v-2.41l53.13-97v-4.43c0-14.09-21.33-34.62-58.37-34.62s-63.19,18.92-72.05,29.79v8.45l53.13,97.81v2.41h-116.73v-2.41Z M323.45,585.88c0-61.18,43.07-105.46,103.04-105.46s101.83,44.68,101.83,105.46-41.86,105.86-101.83,105.86-103.04-45.08-103.04-105.86ZM426.09,623.72c62.39,0,91.37-16.9,91.37-37.84s-28.98-37.43-91.37-37.43-91.77,16.91-91.77,37.43,28.98,37.84,91.77,37.84Z M546.44,634.19c0-46.69,43.07-60.38,86.14-60.38,28.58-.4,58.37,4.03,79.3,9.26v-2.01c0-19.32-27.37-32.61-66.82-32.61-18.11,0-45.08,4.43-68.42,15.7h-2.01l-12.48-63.6c38.64-14.89,57.96-19.72,90.56-19.72,54.74,0,70.03,41.05,70.03,85.33v23.75l50.72,75.27v2.41l-61.98,24.15-2.01-2.01,2.82-78.89c-12.88,37.03-42.67,80.9-96.6,80.9-37.84,0-69.23-22.14-69.23-57.56ZM643.85,623.72c39.85,0,65.61-16.9,68.02-21.73v-10.47c-30.99-7.24-53.94-7.24-78.49-7.24-29.79,0-53.13,4.43-53.13,17.71,0,14.89,23.75,21.73,63.6,21.73Z M778.28,684.1l88.55-83.32,25.36-27.77-113.51-109.48-.4-2.82h96.6l22.14,108.68,20.53-24.96-16.5-80.9v-2.82h113.51l.4,2.82-86.94,83.32-25.76,28.18,113.51,109.08v2.82h-95.8l-22.14-108.68-20.53,24.96,16.1,80.9v2.82h-114.71l-.4-2.82Z"/></svg><small>Studio</small></a>
@@ -437,7 +523,7 @@ dialog.viewer::backdrop { background: transparent; }
 <div class="svc-peek" id="peek" aria-hidden="true"></div>
 
 
-<footer class="wrap">
+<footer class="wrap" id="contato">
   <p class="eyebrow">Tem um evento, uma marca ou um lançamento vindo aí?</p>
   <a class="display cta-big" href="mailto:hoaxcreativestudio@gmail.com?subject=Or%C3%A7amento%20Hoax%20Studio&amp;body=Oi%2C%20Hoax!%20Queria%20um%20or%C3%A7amento%20para%3A%0A%0A">Bora criar<br><span class="accent">junto <span class="arr" aria-hidden="true">↗</span></span></a>
   <div class="foot-cta">
@@ -946,24 +1032,36 @@ THEMES.forEach(t => t.projects.sort((a, b) => rank(DESTAQUE[t.id] || [], a.name)
 const themesEl = document.getElementById('themes');
 const filters = document.getElementById('filters');
 const arrow = d => `<svg viewBox="0 0 24 24"><path d="${d ? 'M5 12h14M13 6l6 6-6 6' : 'M19 12H5M11 6l-6 6 6 6'}"/></svg>`;
-let totalPieces = 0;
+let totalPieces = 0, rowN = 0;
 THEMES.forEach(t => {
   let count = 0;
   const projectsHtml = t.projects.filter(p => !p.feature).map(p => {
-    const head = nav => `<div class="project-head"><div><h3 class="display">${esc(p.name)}</h3><span class="client">${esc(p.client)}</span></div><p>${esc(p.desc)}</p>${nav}</div>`;
+    rowN++;
+    let inner, thumbs = [];
     if (CURADORIA[p.name] === 'board') {
       count++;
-      return `<article class="project reveal">${head('<div></div>')}<div class="pp-wrap">${p.board()}</div></article>`;
+      inner = `<div class="pp-wrap">${p.board()}</div>`;
+      thumbs = ['nutriz/wakeup', 'nutriz/energy'].map(f => [f, '', 'emb', '4/5']);
+    } else {
+      const groups = CURADORIA[p.name];
+      let n = 0;
+      const blocks = groups.map(([label, note, keys]) => {
+        const pieces = keys.map(k => ITEMS[k]).filter(Boolean).map(([file, title, fmt, ar, ext]) => { n++; return piece({ src: `img/${file}.${ext || 'jpg'}`, title, fmt, ar, project: p.name, poster: `img/${file}-poster.jpg` }); }).join('');
+        return `<div class="rg"><div class="rg-label"><b>${esc(label)}</b>${note ? `<span>${esc(note)}</span>` : ''}</div><div class="rg-items">${pieces}</div></div>`;
+      }).join('');
+      count += n;
+      inner = `<div class="rail">${blocks}</div>`;
+      thumbs = groups.flatMap(g => g[2]).map(k => ITEMS[k]).filter(Boolean);
     }
-    const groups = CURADORIA[p.name];
-    let n = 0;
-    const blocks = groups.map(([label, note, keys]) => {
-      const pieces = keys.map(k => ITEMS[k]).filter(Boolean).map(([file, title, fmt, ar, ext]) => { n++; return piece({ src: `img/${file}.${ext || 'jpg'}`, title, fmt, ar, project: p.name, poster: `img/${file}-poster.jpg` }); }).join('');
-      return `<div class="rg"><div class="rg-label"><b>${esc(label)}</b>${note ? `<span>${esc(note)}</span>` : ''}</div><div class="rg-items">${pieces}</div></div>`;
-    }).join('');
-    count += n;
-    const nav = '<div></div>';
-    return `<article class="project reveal">${head(nav)}<div class="rail" data-rail>${blocks}</div></article>`;
+    const base = thumbs.slice(0, 9), seq = [];
+    while (base.length && seq.length < 14) seq.push(...base);
+    const imgs = seq.map(([file, , fmt, ar, ext]) => `<img src="img/${file}${ext === 'mp4' ? '-poster' : ''}.jpg" alt="" loading="lazy" style="aspect-ratio:${ar || (FMT[fmt] && FMT[fmt].ar) || '4/5'}">`).join('');
+    const strip = seq.length ? `<div class="strip-track" style="--dur:${seq.length * 4}s">${imgs}${imgs}</div>` : '';
+    return `<article class="project row">
+      ${strip ? `<div class="row-strip" aria-hidden="true">${strip}</div>` : ''}
+      <button class="row-head" aria-expanded="false"><span class="row-n">${pad(rowN)}</span><span class="row-name">${esc(p.name)}</span><span class="row-kind">${esc(p.client)}</span><span class="row-plus" aria-hidden="true">+</span></button>
+      <div class="row-body"><div><div class="row-inner"><p class="row-desc">${esc(p.desc)}</p>${inner}</div></div></div>
+    </article>`;
   }).join('');
   if (t.id === 'eventos') count += DEEP.feed.length + DEEP.motions.length + DEEP.print.length + 1;
   totalPieces += count;
@@ -1060,6 +1158,26 @@ dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1)
 let tx = null;
 dlg.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 dlg.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
+// Protótipo: abre e fecha cada projeto
+document.addEventListener('click', e => {
+  const h = e.target.closest('.row-head, .row-strip'); if (!h) return;
+  const r = h.closest('.row'), o = r.classList.toggle('open');
+  r.querySelector('.row-head').setAttribute('aria-expanded', o);
+  if (o) r.querySelectorAll('video[autoplay]').forEach(v => { v.muted = true; v.play().catch(() => {}); vio.observe(v); });
+});
+// Protótipo: ficha da seção em que a pessoa está
+const fichas = [...document.querySelectorAll('.ficha')];
+const secIds = fichas.map(f => f.dataset.id);
+function fichaAtiva() {
+  const mid = innerHeight * .45;
+  let id = secIds[0];
+  secIds.forEach(k => { const el = document.getElementById(k); if (el && el.getBoundingClientRect().top <= mid) id = k; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = 'contato';
+  fichas.forEach(f => f.classList.toggle('on', f.dataset.id === id));
+}
+addEventListener('scroll', fichaAtiva, { passive: true });
+addEventListener('resize', fichaAtiva);
+fichaAtiva();
 </script>
 </body>
 </html>
