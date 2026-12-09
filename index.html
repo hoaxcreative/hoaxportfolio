@@ -6,8 +6,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hoax Studio / Portfólio">
 <meta property="og:description" content="Estratégia e live marketing. Produção audiovisual. Conteúdo com intenção.">
-<meta property="og:url" content="https://hoaxcreative.com.br/">
-<meta property="og:image" content="https://hoaxcreative.com.br/img/og.jpg">
+<meta property="og:url" content="https://hoaxcreative.github.io/hoaxportfolio/">
+<meta property="og:image" content="https://hoaxcreative.github.io/hoaxportfolio/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -228,9 +228,8 @@ dialog.viewer { border: 0; padding: 0; margin: 0; width: 100%; height: 100%; max
 dialog.viewer::backdrop { background: transparent; }
 .viewer-inner { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(18px + env(safe-area-inset-bottom, 0px)); gap: 14px; }
 .viewer-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.viewer-stage { display: grid; place-items: center; min-height: 0; overflow: hidden; }
-.viewer-stage video { height: 100%; width: auto; }
-.viewer-stage img, .viewer-stage video { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 4px; }
+.viewer-stage { position: relative; min-height: 0; overflow: hidden; }
+.viewer-stage img, .viewer-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .viewer-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; }
 .viewer-cap strong { display: block; font-weight: 900; font-size: 22px; line-height: 1.05; text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 4px; }
 .viewer-cap span { color: var(--muted); font-size: 13.5px; }
@@ -829,7 +828,7 @@ THEMES.forEach(t => t.projects.sort((a, b) => rank(DESTAQUE[t.id] || [], a.name)
       </div>
       <div class="case-intro reveal">
         <p>A Deepartment voltou para comemorar 12 anos de história no Cais do Sertão, com Gui Boratto e D-Nox no line-up. A Hoax cuidou da campanha inteira: anúncio dos artistas, viradas de lote, venda de camarotes, ingresso no Pix sem taxa, motion de contagem regressiva e o dia da festa.</p>
-        <p>Fora do feed, tudo saiu do mesmo visual: fotos em preto e branco, amarelo e blocos de pixel no backdrop, no jornal, nos crachás, nas pulseiras e no cardápio do bar.</p>
+        <p>Fora do feed, tudo saiu do mesmo visual: fotos em preto e branco, amarelo e blocos de pixel no backdrop, no jornal, nos crachás e nas pulseiras.</p>
         <dl class="case-meta">
           <div><dt>Cliente</dt><dd>Deepartment</dd></div>
           <div><dt>Evento</dt><dd>27.11.2026, Recife</dd></div>
@@ -1024,7 +1023,15 @@ document.getElementById('vPrev').onclick = () => show(cur - 1);
 document.getElementById('vNext').onclick = () => show(cur + 1);
 document.getElementById('vClose').onclick = () => dlg.close();
 dlg.addEventListener('close', () => { stage.innerHTML = ''; });
-dlg.addEventListener('click', e => { if (e.target === stage || e.target === dlg) dlg.close(); });
+dlg.addEventListener('click', e => {
+  if (e.target === stage || e.target === dlg) return dlg.close();
+  const m = e.target.closest('#vStage img, #vStage video'); if (!m) return;
+  // clique na faixa vazia ao redor da arte (object-fit: contain) também fecha
+  const r = m.getBoundingClientRect(), nw = m.naturalWidth || m.videoWidth, nh = m.naturalHeight || m.videoHeight;
+  if (!nw || !nh) return;
+  const k = Math.min(r.width / nw, r.height / nh), w = nw * k, h = nh * k, x = r.left + (r.width - w) / 2, y = r.top + (r.height - h) / 2;
+  if (e.clientX < x || e.clientX > x + w || e.clientY < y || e.clientY > y + h) dlg.close();
+});
 dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
 let tx = null;
 dlg.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
