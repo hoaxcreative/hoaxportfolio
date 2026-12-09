@@ -454,6 +454,7 @@ dialog.viewer::backdrop { background: transparent; }
 @media (max-width: 700px) { .case-in { padding-left: 0; } }
 .row-desc { margin: 0 0 24px 58px; color: var(--muted); max-width: 70ch; font-size: 16px; }
 .row .rail { padding-left: 58px; }
+@media (min-width: 701px) { .row .rg { width: 100%; min-width: 0; } .row .rg-items { flex-wrap: nowrap; } .row .rail .piece { height: var(--fit-h, var(--rail-h)); } }
 @media (max-width: 700px) {
   .row-head { grid-template-columns: 28px minmax(0, 1fr) 32px; padding: 14px; }
   .row-kind { grid-column: 2; grid-row: 2; font-size: 13px; }
@@ -598,6 +599,7 @@ const THEMES = [
       { name: 'Beerchef', client: 'Evento / Barchef', desc: 'Duas linguagens para o mesmo festival: colagem retrô com globo espelhado e referências de pista, e ilustração pop anos 2000 com fita cassete e celular de teclinha para a edição Rock & Pop.',
         items: [
           ['barchef/beerchef-motion', 'Line-up em motion', 'motionS', '', 'mp4'],
+          ['barchef/beerchef-outdoor', 'Outdoor vertical em motion / neon', 'motionS', '3/5', 'mp4'],
           ['beerchef-virada', 'Virada de lote / celular de teclinha', 'story'],
           ['p25/beerchef-virada-amanha', 'Virada de lote amanhã / fita cassete', 'story'],
           ['p25/beerchef-virada-hoje', 'Virada de lote hoje / line-up', 'story'],
@@ -607,13 +609,10 @@ const THEMES = [
           ['beerchef-amanha', 'Lote esgota amanhã', 'story'],
           ['beerchef-lineup', 'Lote esgota amanhã / line-up', 'story'],
         ] },
-      { name: 'Bloquinho do Barcha e Ziriguidum', client: 'Eventos / Barchef', desc: 'Duas festas do Barchef com linguagens opostas: a prévia de carnaval com Orquestra do Babá e Otto, em vermelho de bloco com máscara de mosaico, e o Ziriguidum com Maul, em pôr do sol de faixas e lettering geométrico.',
-        items: [
-          ['barchef/bloquinho-hoje', 'Bloquinho do Barcha / lote promocional esgota hoje', 'story'],
-          ['barchef/ziriguidum-maul', 'Ziriguidum / atração confirmada: Maul', 'story'],
-        ] },
       { name: 'Ginga Recife', client: 'Evento / Barchef', desc: 'Festa em dia de jogo do Brasil, com Marcelo D2 na programação. Verde e amarelo, retícula de jornal esportivo, gramado e arquibancada ilustrada.',
         items: [
+          ['barchef/ginga-motion', 'Lote esgota hoje / motion no campinho', 'motionS', '9/16', 'mp4'],
+          ['barchef/ginga-feed', 'Lote esgota amanhã / foto', 'feed'],
           ['ginga-d2', 'Marcelo D2 confirmado', 'story'],
           ['ginga-lineup', 'Line-up oficial / Brasil x Haiti', 'story'],
           ['ginga-programacao', 'Programação', 'story'],
@@ -634,7 +633,13 @@ const THEMES = [
           ['p25/samba-2anos-lineup', 'Line-up da edição de 2 anos', 'feed'],
           ['samba2/lipe-lucena', 'Lipe Lucena no line-up / edição de 2 anos', 'story'],
           ['samba2/nuzio-medeiros', 'Nuzio Medeiros no line-up / edição de 2 anos', 'story'],
-          ['samba2/aniversario', 'Aniversário no Sambinha', 'story'],
+          ['samba2/aniversario-feed', 'Aniversário no Sambinha', 'feed'],
+          ['samba2/carrossel-capa', 'Carrossel / novidades no Samba do Barcha', 'feed'],
+          ['samba2/barcha-day', 'Barcha Day na praia de Boa Viagem', 'feed'],
+          ['samba2/e-hoje', 'É hoje / line-up do dia', 'feed'],
+          ['samba2/convite', 'Convite especial / edição de 2 anos', 'feed'],
+          ['samba2/panfleto', 'Panfleto frente e verso', 'impresso', '1800/1175'],
+          ['samba2/cracha-mockup', 'Crachás da equipe / mockup', 'mock', '1640/1040'],
           ['p25/samba-banner-verde', 'Banner de palco / verde', 'palco', '190/584'],
           ['p25/samba-banner-rosa', 'Banner de palco / rosa', 'palco', '190/584'],
           ['p25/samba-banner-vermelho', 'Banner de palco / vermelho', 'palco', '189/584'],
@@ -971,18 +976,21 @@ const CURADORIA = {
     ['Lote promo / foto', 'duas versões de foto', ['ensaios/lantejoula-hoje', 'ensaios/fitas']],
   ],
   'Samba do Barcha': [
-    ['Edição de 2 anos', 'line-up, viradas de lote e aniversários', ['p25/samba-2anos-lineup', 'samba-2anos-radio', 'samba-2anos-roda', 'samba2/aniversario']],
-    ['Atrações da edição de 2 anos', 'um story por artista', ['samba2/lipe-lucena', 'samba2/nuzio-medeiros']],
-    ['Atrações de outras edições', '', ['p25/samba-deb-lima', 'p25/samba-math-gomes', 'p25/samba-quem-deixar']],
-    ['Edição de julho', 'sol e casario', ['samba-promo', 'p25/samba-esgota-hoje']],
-    ['Ilustração', 'mesa de bar e pandeiro', ['samba-ultimos', 'samba-pandeiro']],
+    ['Edição de 2 anos / ilustração azul', 'feed, carrossel e viradas de lote', ['samba2/carrossel-capa', 'samba2/e-hoje', 'samba2/barcha-day', 'samba-2anos-radio', 'samba-2anos-roda']],
+    ['Edição de 2 anos / atrações e convites', 'um story por artista, convite e aniversários', ['samba2/lipe-lucena', 'samba2/nuzio-medeiros', 'samba2/convite', 'samba2/aniversario-feed']],
+    ['Edição de 2 anos / impressos', 'line-up, panfleto e crachás da equipe', ['p25/samba-2anos-lineup', 'samba2/panfleto', 'samba2/cracha-mockup']],
+    ['Foto com textura', 'atrações de outras edições', ['p25/samba-deb-lima', 'p25/samba-math-gomes', 'p25/samba-quem-deixar']],
+    ['Sol e casario', 'edição de julho', ['samba-promo', 'p25/samba-esgota-hoje']],
+    ['Ilustração / mesa de bar', 'edição de 1 ano', ['samba-ultimos', 'samba-pandeiro']],
     ['Palco', 'banners montados no evento', ['p25/samba-palco', 'p25/samba-banner-verde', 'p25/samba-banner-rosa']],
   ],
-  'Ginga Recife': [['Stories', 'ilustração e retícula', ['ginga-d2', 'ginga-lineup', 'ginga-programacao', 'ginga-amanha', 'ginga-hoje']]],
+  'Ginga Recife': [
+    ['Foto e motion', 'campinho de terra', ['barchef/ginga-motion', 'barchef/ginga-feed']],
+    ['Ilustração e retícula', 'jornal esportivo em verde e amarelo', ['ginga-d2', 'ginga-lineup', 'ginga-programacao', 'ginga-amanha', 'ginga-hoje']],
+  ],
   'Beerchef': [
-    ['Motion', 'line-up animado', ['barchef/beerchef-motion']],
-    ['Rock & Pop', 'ilustração anos 2000', ['beerchef-virada', 'p25/beerchef-virada-amanha', 'p25/beerchef-virada-hoje', 'beerchef-fita', 'beerchef-lineup']],
-    ['Edição disco', 'colagem retrô', ['beerchef-prevenda', 'beerchef-amanha', 'beerchef-hoje']],
+    ['Rock & Pop / ilustração anos 2000', 'fita cassete e celular de teclinha', ['barchef/beerchef-motion', 'beerchef-virada', 'p25/beerchef-virada-amanha', 'p25/beerchef-virada-hoje', 'beerchef-lineup']],
+    ['Disco / colagem retrô', 'neon e globo espelhado', ['barchef/beerchef-outdoor', 'beerchef-prevenda', 'beerchef-amanha', 'beerchef-hoje']],
   ],
   'Sora': [
     ['Carrossel', 'Dá pra casar em Carneiros morando longe?', ['sora/longe-01', 'sora/longe-03', 'sora/longe-05']],
@@ -1160,8 +1168,22 @@ document.addEventListener('click', e => {
   const h = e.target.closest('.row-head, .row-strip'); if (!h) return;
   const r = h.closest('.row'), o = r.classList.toggle('open');
   r.querySelector('.row-head').setAttribute('aria-expanded', o);
+  if (o) fitRows(r);
   if (o) r.querySelectorAll('video[autoplay]').forEach(v => { v.muted = true; v.play().catch(() => {}); vio.observe(v); });
 });
+// Cada grupo ocupa uma linha: mesma altura, largura total
+function arOf(el) { const v = getComputedStyle(el).aspectRatio.split('/').map(parseFloat); return v.length > 1 && v[1] ? v[0] / v[1] : (v[0] || .8); }
+function fitRows(scope) {
+  if (innerWidth <= 700) return;
+  (scope || document).querySelectorAll('.row .rg-items').forEach(g => {
+    const ps = [...g.querySelectorAll(':scope > .piece')]; if (!ps.length) return;
+    const rl = g.closest('.rail'), W = rl.clientWidth - parseFloat(getComputedStyle(rl).paddingLeft) - parseFloat(getComputedStyle(rl).paddingRight), gap = 10 * (ps.length - 1);
+    const h = Math.min(440, (W - gap) / ps.reduce((a, p) => a + arOf(p), 0));
+    g.style.setProperty('--fit-h', Math.floor(h) + 'px');
+  });
+}
+addEventListener('resize', () => fitRows());
+fitRows();
 // Tiras de prévia: carregam quando a faixa chega perto da tela
 const stripIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); stripIO.unobserve(e.target); }), { rootMargin: '400px 0px' });
 document.querySelectorAll('.row').forEach(r => stripIO.observe(r));
