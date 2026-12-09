@@ -1235,6 +1235,12 @@ fichaAtiva();
     const a = e.target.closest('a[href^="mailto:"]'); if (!a || a.id === 'mail-app') return;
     e.preventDefault(); d.showModal();
   });
+  document.getElementById('mail-gmail').addEventListener('click', e => {
+    e.preventDefault(); const u = e.currentTarget.href, w = window.open(u, '_blank', 'noopener');
+    if (!w) location.href = u;
+    d.close();
+  });
+  document.getElementById('mail-app').addEventListener('click', () => setTimeout(() => d.close(), 300));
   d.querySelector('.mail-x').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
 })();
